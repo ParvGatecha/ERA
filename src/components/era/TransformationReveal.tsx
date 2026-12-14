@@ -501,7 +501,7 @@ export function TransformationReveal({
             href="/explore"
             className="text-xs font-medium text-[#d6d3de] hover:text-[#e5c99b]"
           >
-            All 10 styles →
+            All {TRANSFORMATIONS.length} styles →
           </Link>
         </div>
 

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import {
   Instrument_Serif,
   Plus_Jakarta_Sans,
@@ -68,6 +70,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="flex-1">{children}</main>
           <Footer />
         </EraProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

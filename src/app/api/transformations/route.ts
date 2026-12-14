@@ -8,6 +8,11 @@ import { validateImageUpload } from "@/lib/security/upload";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { ensureUserProfile } from "@/lib/supabase/profile";
 import { getImageGenerationProvider } from "@/lib/ai/registry";
+import {
+  buildStructuredPrompt,
+  getPromptTemplateSpec,
+} from "@/lib/ai/prompt-engine";
+import { TRANSFORMATIONS } from "@/data/eras";
 import { executeTransformationJob } from "@/lib/ai/execute-transformation";
 import {
   buildOriginalPath,
@@ -248,12 +253,48 @@ export async function POST(request: Request) {
       /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
         parsedFields.data.styleId
       );
-    const { data: template, error: tplError } = await admin
+    let { data: template, error: tplError } = await admin
       .from("templates")
       .select("id, slug, name, prompt_template, credit_cost, is_active, is_exclusive")
       .eq(isUuid ? "id" : "slug", parsedFields.data.styleId)
       .eq("is_active", true)
       .single();
+
+    if ((!template || tplError?.code === "PGRST116") && !isUuid) {
+      const spec = getPromptTemplateSpec(parsedFields.data.styleId);
+      const catalogItem = TRANSFORMATIONS.find(
+        (t) => t.slug === parsedFields.data.styleId
+      );
+      if (spec) {
+        const promptPreview = buildStructuredPrompt(spec).prompt;
+        const { data: seededTemplate, error: seedErr } = await admin
+          .from("templates")
+          .upsert(
+            {
+              slug: spec.slug,
+              name: catalogItem?.name ?? spec.name,
+              description: catalogItem?.description ?? spec.visualStyle,
+              category: spec.category,
+              preview_image: catalogItem?.image ?? "/images/hero-cinematic.jpg",
+              prompt_template: promptPreview.slice(0, 600),
+              credit_cost: spec.creditCost,
+              is_active: true,
+              is_exclusive:
+                spec.slug === "futuristic" || spec.slug === "fantasy",
+            },
+            { onConflict: "slug" }
+          )
+          .select(
+            "id, slug, name, prompt_template, credit_cost, is_active, is_exclusive"
+          )
+          .single();
+
+        if (!seedErr && seededTemplate) {
+          template = seededTemplate;
+          tplError = null;
+        }
+      }
+    }
 
     if (tplError) {
       if (tplError.code === "PGRST116") {

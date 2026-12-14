@@ -229,6 +229,186 @@ export const PROMPT_TEMPLATE_SPECS: PromptTemplateSpec[] = [
     aspectRatio: "3:4",
     identityPreservation: BASE_IDENTITY_GUIDANCE,
   },
+  {
+    slug: "instagram-baddie",
+    name: "Instagram Baddie",
+    category: "Editorial",
+    creditCost: 1,
+    visualStyle:
+      "High-gloss contemporary luxury lifestyle & clean-girl influencer rooftop photography",
+    lighting:
+      "Warm golden-hour sunset rim light wrapping softly around cheekbones and hair with crisp natural eye catchlights",
+    background:
+      "Upscale city-view rooftop lounge at sunset with soft bokeh skyline buildings and warm glass railing highlights",
+    clothing:
+      "Chic sculpted espresso-black off-shoulder blazer top paired with dainty layered gold chain necklaces and small gold hoop earrings",
+    composition:
+      "Confident waist-up candid-editorial framing with relaxed poise and clean headroom",
+    cameraPerspective:
+      "50mm full-frame portrait lens at f/2.0 with creamy background compression and crisp facial micro-contrast",
+    colourGrading:
+      "Sun-bronzed honey highlights, rich espresso darks, and luminous warm skin tones",
+    aspectRatio: "3:4",
+    identityPreservation: BASE_IDENTITY_GUIDANCE,
+  },
+  {
+    slug: "dark-academia",
+    name: "Dark Academia",
+    category: "Editorial",
+    creditCost: 1,
+    visualStyle:
+      "Moody 35mm autumn-campus cinema & literary editorial portrait with tactile wool and wood textures",
+    lighting:
+      "Soft cool diffused daylight streaming from a tall arched gothic library window balanced with warm amber brass reading-lamp glow",
+    background:
+      "Grand oak-paneled historic university library lined with leather-bound bookshelves, wooden reading table, and open vintage books",
+    clothing:
+      "Tailored camel herringbone wool tweed blazer layered cleanly over a charcoal or black knit turtleneck",
+    composition:
+      "Seated three-quarter scholarly portrait leaning subtly near an antique wooden desk",
+    cameraPerspective:
+      "50mm vintage prime lens at f/2.0 with rich organic film depth",
+    colourGrading:
+      "Deep espresso browns, warm parchment cream, muted olive-gold highlights, and subtle 35mm grain",
+    aspectRatio: "3:4",
+    identityPreservation: BASE_IDENTITY_GUIDANCE,
+  },
+  {
+    slug: "college-yearbook",
+    name: "College Yearbook",
+    category: "Nostalgia",
+    creditCost: 1,
+    visualStyle:
+      "Authentic late-1990s and early-2000s high school and college photo-day studio portrait on Portra film",
+    lighting:
+      "Classic two-point portrait studio flash with clean softbox key light and subtle backdrop separation hair light",
+    background:
+      "Traditional soft blue-grey mottled hand-painted canvas portrait studio backdrop",
+    clothing:
+      "Classic forest-green and cream varsity V-neck knit sweater or collegiate blazer layered neatly over a crisp white collared shirt",
+    composition:
+      "Centered classic head-and-shoulders yearbook portrait with natural friendly smile and clean posture",
+    cameraPerspective:
+      "85mm classic studio portrait lens with crisp facial focus and gentle studio vignetting",
+    colourGrading:
+      "Nostalgic late-90s Portra 400 color science with warm natural skin tones and soft slate-blue background falloff",
+    aspectRatio: "3:4",
+    identityPreservation: BASE_IDENTITY_GUIDANCE,
+  },
+  {
+    slug: "gta-loading",
+    name: "GTA Loading Screen",
+    category: "Cinema",
+    creditCost: 1,
+    visualStyle:
+      "Iconic Rockstar-inspired Grand Theft Auto / Leonida loading-screen cel-shaded vector illustration with crisp bold black ink outlines and saturated pop-art warmth",
+    lighting:
+      "Vibrant neon magenta and golden Miami sunset rim lighting illuminating skin, leather jacket sheen, and sunglasses highlights",
+    background:
+      "Sun-drenched Vice City coastal boulevard framed by palm tree silhouettes, pastel Art Deco buildings, and a gleaming classic convertible",
+    clothing:
+      "Stylish black leather biker jacket layered over a crisp open-collar white shirt, subtle gold chain, and aviator sunglasses resting cleanly at the collar",
+    composition:
+      "Iconic hero-poster medium portrait leaning confidently against the car fender with bold graphic silhouette contrast",
+    cameraPerspective:
+      "Slightly low-angle 35mm hero character illustration framing with crisp vector contour lines",
+    colourGrading:
+      "Vibrant sunset tangerine, neon magenta, turquoise chrome reflections, and deep graphic ink shadows",
+    aspectRatio: "3:4",
+    identityPreservation:
+      "Translate the person's exact facial features, hairstyle, expression, and recognisable likeness from the uploaded photo into crisp GTA loading-screen cel-shaded artwork without altering who they are.",
+  },
+  {
+    slug: "action-figure",
+    name: "Action Figure Box",
+    category: "Editorial",
+    creditCost: 1,
+    visualStyle:
+      "Hyper-realistic macro studio product photography of a stylized 3D glossy collectible vinyl doll figure sealed inside clear retail blister packaging",
+    lighting:
+      "Clean bright commercial studio softbox lighting creating crisp specular reflections on molded clear plastic packaging and vinyl figure finish",
+    background:
+      "Sleek unbranded matte charcoal-and-champagne cardboard backing inside a pristine clear plastic blister shell resting on a neutral seamless studio surface",
+    clothing:
+      "Trendy miniature streetwear bomber jacket, relaxed cargo pants, and chunky minimalist sneakers styled as sculpted 3D vinyl toy apparel alongside tiny camera, iced latte, and sunglasses accessories in molded compartments",
+    composition:
+      "Three-quarter product showcase framing the full sealed toy blister card vertically with clean unbranded packaging",
+    cameraPerspective:
+      "85mm macro product studio lens with tack-sharp focus across the plastic shell and miniature figure",
+    colourGrading:
+      "Clean neutral studio balance with warm champagne cardboard accents and glossy vinyl highlights",
+    aspectRatio: "3:4",
+    identityPreservation:
+      "Sculpt the collectible 3D vinyl figure's face, hairstyle, skin tone, and expression so it clearly resembles the person in the reference photograph as a stylized collectible toy (with zero gibberish packaging text).",
+  },
+  {
+    slug: "ps2-retro",
+    name: "PS2 Game Character",
+    category: "Sci-Fi",
+    creditCost: 1,
+    visualStyle:
+      "Authentic 2004 PlayStation 2 era stylized low-poly 3D video game character screenshot with faceted shading and early-2000s console texture filtering",
+    lighting:
+      "Atmospheric 2004 urban streetlight glow mixed with cyan and magenta rainy neon reflections across angular character planes",
+    background:
+      "Foggy 2004 midnight city brick street corner with low-poly parked sedans, wet asphalt puddles, and glowing retro neon shop signs",
+    clothing:
+      "Structured early-2000s black leather biker jacket over a dark tee rendered with crisp slightly pixelated console-era fabric textures",
+    composition:
+      "Dramatic upper-body third-person game dialogue framing with authentic 2004 PS2 engine depth fog",
+    cameraPerspective:
+      "Virtual 50mm in-game cutscene camera perspective capturing crisp faceted geometry cleanly",
+    colourGrading:
+      "Compressed early-2000s game engine palette with muted misty slate shadows and retro neon blooms",
+    aspectRatio: "3:4",
+    identityPreservation:
+      "Convert the subject's recognisable facial geometry, eyes, brows, and hair silhouette from the reference photo into an unmistakable 2004 PlayStation 2 low-poly 3D game character likeness.",
+  },
+  {
+    slug: "ghibli-dream",
+    name: "Storybook Anime",
+    category: "Fantasy",
+    creditCost: 1,
+    visualStyle:
+      "Hand-painted Japanese theatrical storybook anime illustration featuring delicate warm ink linework and luminous watercolor gouache backgrounds",
+    lighting:
+      "Soft breezy golden-afternoon sunlight with warm natural rim highlights along windblown hair and fabric",
+    background:
+      "Sunlit coastal wildflower hillside trail overlooking sparkling blue ocean waves beneath towering painterly white cumulus clouds",
+    clothing:
+      "Relaxed sage-green knit cardigan layered loosely over a crisp white linen shirt catching gentle seaside wind",
+    composition:
+      "Peaceful three-quarter portrait seamlessly integrated into an expansive hand-painted coastal sky",
+    cameraPerspective:
+      "35mm theatrical animation lens framing subject and rolling grassy cliffs in harmonious balance",
+    colourGrading:
+      "Warm sunlit pastels, lush meadow greens, sky cerulean, and soft watercolor cream highlights",
+    aspectRatio: "3:4",
+    identityPreservation:
+      "Translate the person's distinctive facial features, eye warmth, hair flow, and calm expression from the uploaded photo into hand-drawn storybook anime artistry without losing their identity.",
+  },
+  {
+    slug: "y2k-digicam",
+    name: "Y2K Digicam",
+    category: "Nostalgia",
+    creditCost: 1,
+    visualStyle:
+      "Authentic 2004 compact Sony Cyber-shot CCD digital camera snapshot photography with real direct xenon flash bloom and candid nightlife grit",
+    lighting:
+      "Harsh direct compact-camera on-axis flash casting crisp high-contrast highlights on skin and metallic fabric against dark city shadows",
+    background:
+      "Early-2000s downtown night sidewalk with blurred storefront neon, parked traffic taillights, and dark midnight sky",
+    clothing:
+      "Metallic silver zip-up Y2K track jacket, pink-tinted rimless sunglasses pushed up cleanly onto the head, and classic white wired earphones",
+    composition:
+      "Unposed waist-up candid digicam street snapshot with authentic 2004 slight wide-angle closeness",
+    cameraPerspective:
+      "35mm early digital compact lens at eye level with sharp flash foreground and natural dark background falloff",
+    colourGrading:
+      "Slight cool-flash CCD digital grain, punchy nocturnal contrast, and natural glowing flash skin tones (with zero date stamp text)",
+    aspectRatio: "3:4",
+    identityPreservation: BASE_IDENTITY_GUIDANCE,
+  },
 ];
 
 const FINISH_MODIFIERS: Record<string, string> = {

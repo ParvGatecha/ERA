@@ -214,8 +214,8 @@ test("OpenAIImageProvider maps 429 rate limits and content policy rejections", a
   );
 });
 
-test("Prompt Engine defines all 10 required templates with complete specs & identity guidance", () => {
-  assert.equal(PROMPT_TEMPLATE_SPECS.length, 10);
+test("Prompt Engine defines all 18 required templates (including GTA & viral waves) with complete specs & identity guidance", () => {
+  assert.equal(PROMPT_TEMPLATE_SPECS.length, 18);
 
   const expectedNames = [
     "Cinematic protagonist",
@@ -228,6 +228,14 @@ test("Prompt Engine defines all 10 required templates with complete specs & iden
     "Futuristic city",
     "Retro magazine cover",
     "Dream world",
+    "Instagram Baddie",
+    "Dark Academia",
+    "College Yearbook",
+    "GTA Loading Screen",
+    "Action Figure Box",
+    "PS2 Game Character",
+    "Storybook Anime",
+    "Y2K Digicam",
   ];
 
   for (const name of expectedNames) {

@@ -165,7 +165,7 @@ export default function HomePage() {
                 href="/explore"
                 className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-[#f6f4ef] transition hover:border-[#e5c99b]/60 hover:text-[#e5c99b]"
               >
-                Explore All 10 Styles
+                Explore All {TRANSFORMATIONS.length} Styles
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>

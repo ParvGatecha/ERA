@@ -14,8 +14,9 @@ import {
 import { StyleCard } from "@/components/era/StyleCard";
 import { SectionEyebrow } from "@/components/ui/MotionPrimitives";
 
-const CATEGORIES: TransformationCategory[] = [
+const CATEGORIES: Array<TransformationCategory | "Trending"> = [
   "All",
+  "Trending",
   "Cinema",
   "Editorial",
   "Nostalgia",
@@ -25,8 +26,13 @@ const CATEGORIES: TransformationCategory[] = [
 
 function ExplorerContent() {
   const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category") as TransformationCategory | null;
-  const [selectedCategory, setSelectedCategory] = useState<TransformationCategory>(
+  const initialCategory = searchParams.get("category") as
+    | TransformationCategory
+    | "Trending"
+    | null;
+  const [selectedCategory, setSelectedCategory] = useState<
+    TransformationCategory | "Trending"
+  >(
     initialCategory && CATEGORIES.includes(initialCategory)
       ? initialCategory
       : "All"
@@ -38,7 +44,10 @@ function ExplorerContent() {
   const filtered = useMemo(() => {
     return TRANSFORMATIONS.filter((item) => {
       const matchesCat =
-        selectedCategory === "All" || item.category === selectedCategory;
+        selectedCategory === "All" ||
+        (selectedCategory === "Trending"
+          ? Boolean(item.trending)
+          : item.category === selectedCategory);
       const q = query.trim().toLowerCase();
       const matchesQuery =
         !q ||
@@ -56,7 +65,7 @@ function ExplorerContent() {
           <div>
             <SectionEyebrow>Transformation Explorer</SectionEyebrow>
             <h1 className="mt-4 font-editorial text-5xl leading-none sm:text-7xl">
-              Ten visual universes.
+              {TRANSFORMATIONS.length} visual universes.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#9c9aa6] sm:text-base">
               Browse every ERA aesthetic—from rain-drenched cinema stills to
