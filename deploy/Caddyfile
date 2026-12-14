@@ -1,0 +1,12 @@
+# Option 1 (Domain with automatic free HTTPS SSL — recommended for production & Razorpay Live):
+# Replace :80 below with your real domain, e.g.:
+# era.yourdomain.com {
+#     encode zstd gzip
+#     reverse_proxy era:3000
+# }
+
+# Option 2 (Quick Oracle Cloud Public IP test over HTTP before pointing a domain):
+:80 {
+	encode zstd gzip
+	reverse_proxy era:3000
+}
