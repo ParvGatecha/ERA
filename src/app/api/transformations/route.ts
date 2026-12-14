@@ -17,6 +17,8 @@ import {
   uploadPrivateObject,
 } from "@/lib/supabase/storage";
 
+export const maxDuration = 60;
+
 const CreateTransformationSchema = z.object({
   styleId: z.string().trim().min(1, "Transformation style is required."),
   aspectRatio: z.enum(["3:4", "4:5", "9:16", "1:1"]).default("3:4"),

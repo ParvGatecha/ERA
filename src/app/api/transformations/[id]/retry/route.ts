@@ -8,6 +8,8 @@ import { executeTransformationJob } from "@/lib/ai/execute-transformation";
 import { STORAGE_BUCKETS } from "@/lib/supabase/storage";
 import { detectMagicImageMime } from "@/lib/security/upload";
 
+export const maxDuration = 60;
+
 export async function POST(
   _request: Request,
   { params }: { params: Promise<{ id: string }> }

@@ -26,7 +26,7 @@ if (supabaseUrl) {
 
 const nextConfig: NextConfig = {
   /* config options here */
-  output: "standalone",
+  ...(process.env.BUILD_STANDALONE === "true" ? { output: "standalone" as const } : {}),
   cacheComponents: true,
   partialPrefetching: true,
   images: {
