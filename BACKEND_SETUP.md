@@ -6,9 +6,9 @@ Copy `.env.example` to `.env.local` and supply your Supabase project credentials
 
 | Variable | Visibility | Description |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Public | Supabase project URL (`https://<ref>.supabase.co`). |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public | Supabase anonymous public key used by browser SSR client & RLS-enforced queries. |
-| `NEXT_PUBLIC_APP_URL` | Public | Canonical site origin (e.g. `http://localhost:3000` or production domain) for OAuth & password reset callbacks. |
+| `SUPABASE_URL` | Public (via `next.config.ts`) | Supabase project URL (`https://<ref>.supabase.co`). |
+| `SUPABASE_ANON_KEY` | Public (via `next.config.ts`) | Supabase anonymous public key used by browser SSR client & RLS-enforced queries. |
+| `APP_URL` | Public (via `next.config.ts`) | Canonical site origin (e.g. `http://localhost:3000` or production domain) for OAuth & password reset callbacks. |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Server-Only** | Privileged service-role key used exclusively inside server modules (`src/lib/supabase/admin.ts`) for atomic credit RPCs, signed URL minting, and storage cleanup. Never expose to the client. |
 | `ERA_IMAGE_PROVIDER` | **Server-Only** | Active AI provider adapter key (`openai` by default via `src/lib/ai/registry.ts`). |
 | `OPENAI_API_KEY` | **Server-Only** | Official OpenAI API key used by `OpenAIImageProvider` (`src/lib/ai/providers/openai.ts`). Never expose to the client. |

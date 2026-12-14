@@ -36,7 +36,7 @@ Copy `.env.example` to `.env.local` and supply your credentials:
 ```bash
 cp .env.example .env.local
 ```
-See `.env.example` for all required and optional keys (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `ADMIN_EMAILS`, `NEXT_PUBLIC_POSTHOG_KEY`).
+See `.env.example` for all required and optional keys (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `ADMIN_EMAILS`, `POSTHOG_KEY`).
 
 ### 3. Run Supabase Migrations
 Execute the SQL migrations in `supabase/migrations/` in numeric order using the Supabase CLI (`supabase db push`) or the Supabase SQL Editor:
@@ -86,7 +86,7 @@ ERA ships with a multi-stage [Dockerfile](Dockerfile), [docker-compose.yml](dock
 4. **Clone, Configure `.env`, & Launch**:
    ```bash
    git clone <your-repo-url> era && cd era
-   # Create .env with production values (set NEXT_PUBLIC_APP_URL to https://yourdomain.com or http://<OCI_PUBLIC_IP>)
+   # Create .env with production values (set APP_URL to https://yourdomain.com or http://<OCI_PUBLIC_IP>)
    nano .env
    # Point Caddy to your domain for free automatic HTTPS SSL:
    nano deploy/Caddyfile
@@ -104,4 +104,4 @@ ERA ships with a multi-stage [Dockerfile](Dockerfile), [docker-compose.yml](dock
 1. **Hosting**: Deploy via Oracle Cloud Docker Compose ([docker-compose.yml](docker-compose.yml)) or Node.js standalone server with all `.env.example` secrets configured.
 2. **Razorpay Webhooks**: Point Razorpay Dashboard Webhooks (`payment.captured`, `order.paid`, `payment.failed`) to `https://<your-domain>/api/webhooks/payments` using `RAZORPAY_WEBHOOK_SECRET`.
 3. **Admin Analytics**: Add team emails to `ADMIN_EMAILS` (comma-separated) to access `/admin/analytics`.
-4. **SEO**: Set `NEXT_PUBLIC_APP_URL` to your canonical `https://` origin so `sitemap.xml`, `robots.txt`, and `/opengraph-image` emit production URLs.
+4. **SEO**: Set `APP_URL` to your canonical `https://` origin so `sitemap.xml`, `robots.txt`, and `/opengraph-image` emit production URLs.

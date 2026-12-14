@@ -87,10 +87,7 @@ interface EraContextValue {
 const EraContext = createContext<EraContextValue | undefined>(undefined);
 
 function isPublicSupabaseConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  );
+  return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY);
 }
 
 export function EraProvider({ children }: { children: React.ReactNode }) {

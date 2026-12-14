@@ -22,12 +22,16 @@ export function errorResponse(
   }
 
   const message =
-    error instanceof Error && error.message.includes("Missing NEXT_PUBLIC_SUPABASE")
+    error instanceof Error &&
+    (error.message.includes("Missing SUPABASE_URL") ||
+      error.message.includes("Missing SUPABASE_"))
       ? error.message
       : "An unexpected server error occurred.";
 
   const status =
-    error instanceof Error && error.message.includes("Missing NEXT_PUBLIC_SUPABASE")
+    error instanceof Error &&
+    (error.message.includes("Missing SUPABASE_URL") ||
+      error.message.includes("Missing SUPABASE_"))
       ? 503
       : 500;
 

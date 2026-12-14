@@ -7,9 +7,9 @@ let initialized = false;
 
 export function initPostHogClient() {
   if (typeof window === "undefined" || initialized) return;
-  const key = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
+  const key = process.env.POSTHOG_KEY?.trim();
   const host =
-    process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || "https://us.i.posthog.com";
+    process.env.POSTHOG_HOST?.trim() || "https://us.i.posthog.com";
 
   if (!key) return;
 

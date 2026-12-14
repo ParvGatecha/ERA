@@ -112,9 +112,9 @@ function LoginForm() {
           {!supabaseConfigured ? (
             <div className="mb-5 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-[#e5c99b]">
               Supabase environment variables are not configured. Set{" "}
-              <code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-              <code className="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>{" "}
-              in <code className="font-mono">.env.local</code> (see{" "}
+              <code className="font-mono">SUPABASE_URL</code> and{" "}
+              <code className="font-mono">SUPABASE_ANON_KEY</code> in{" "}
+              <code className="font-mono">.env</code> (see{" "}
               <code className="font-mono">BACKEND_SETUP.md</code>).
             </div>
           ) : null}

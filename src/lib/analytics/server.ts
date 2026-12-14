@@ -11,9 +11,9 @@ export async function trackServerEvent(
   userId: string | null,
   properties: Record<string, unknown> = {}
 ) {
-  const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
+  const posthogKey = process.env.POSTHOG_KEY?.trim();
   const posthogHost = (
-    process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com"
+    process.env.POSTHOG_HOST || "https://us.i.posthog.com"
   ).replace(/\/+$/, "");
 
   const tasks: Promise<unknown>[] = [];

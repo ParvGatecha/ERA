@@ -17,7 +17,7 @@ export async function GET(request: Request) {
         {
           code: "SUPABASE_NOT_CONFIGURED",
           error:
-            "Supabase is not configured. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local.",
+            "Supabase is not configured. Add SUPABASE_URL and SUPABASE_ANON_KEY to .env.",
         },
         { status: 503, headers: rate.headers }
       );
