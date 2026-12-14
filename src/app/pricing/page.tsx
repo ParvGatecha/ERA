@@ -77,9 +77,6 @@ export default function PricingPage() {
   const [countryCode, setCountryCode] = useState<string>("IN");
   const [regionLabel, setRegionLabel] = useState<string>("India");
   const [currency, setCurrency] = useState<string>("INR");
-  const [pppTier, setPppTier] = useState<"domestic" | "emerging" | "developed">(
-    "domestic"
-  );
   const [selectableCountries, setSelectableCountries] = useState<
     SelectableCountryOption[]
   >(SELECTABLE_COUNTRIES);
@@ -119,7 +116,6 @@ export default function PricingPage() {
     }
     if (data.regionLabel) setRegionLabel(data.regionLabel);
     if (data.currency) setCurrency(data.currency);
-    if (data.pppTier) setPppTier(data.pppTier);
     if (data.selectableCountries) {
       setSelectableCountries(data.selectableCountries);
     }
@@ -174,7 +170,6 @@ export default function PricingPage() {
           }
           if (data.regionLabel) setRegionLabel(data.regionLabel);
           if (data.currency) setCurrency(data.currency);
-          if (data.pppTier) setPppTier(data.pppTier);
           if (data.selectableCountries) {
             setSelectableCountries(data.selectableCountries);
           }
@@ -375,8 +370,8 @@ export default function PricingPage() {
             <span className="italic text-[#e5c99b]">student-friendly.</span>
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-[#9c9aa6] sm:text-base">
-            Start with one free introductory transformation, or unlock scaled{" "}
-            {regionLabel} ({currency}) creator packs with automated checkout.
+            Start with one free transformation, or unlock {regionLabel} (
+            {currency}) credit packs with instant Razorpay checkout.
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
             <label className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#141418] px-3.5 py-1.5 text-xs text-[#d6d3de]">
@@ -407,13 +402,19 @@ export default function PricingPage() {
             </label>
 
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#141418] px-4 py-1.5 text-xs text-[#d6d3de]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#e5c99b]" />
+              <ShieldCheck
+                className={`h-3.5 w-3.5 ${
+                  checkoutStatus?.mode === "live"
+                    ? "text-emerald-400"
+                    : "text-[#e5c99b]"
+                }`}
+              />
               {checkoutStatus?.mode === "test"
-                ? `Razorpay Test Mode · ${currency} (${pppTier} PPP)`
+                ? `Razorpay Test Mode · ${currency}`
                 : checkoutStatus?.mode === "live"
                 ? countryCode === "IN"
-                  ? "Razorpay Secure · UPI, Cards & NetBanking"
-                  : `Razorpay International · ${currency} Cards & Apple Pay`
+                  ? "Razorpay Secure · Live UPI, Cards & NetBanking"
+                  : `Razorpay Live · ${currency} Cards & Apple Pay`
                 : `Razorpay · ${regionLabel} (${currency})`}
             </div>
           </div>
@@ -423,12 +424,12 @@ export default function PricingPage() {
           <div className="mx-auto mt-6 flex max-w-2xl items-start gap-2.5 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-[#e5c99b]">
             <Info className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
-              Add free Razorpay Test Mode keys (
+              Add Razorpay API keys (
               <code className="font-mono">RAZORPAY_KEY_ID</code> &{" "}
               <code className="font-mono">RAZORPAY_KEY_SECRET</code> from{" "}
-              <strong>Razorpay Dashboard → Test Mode → API Keys</strong>, no
-              KYC needed) into <code className="font-mono">.env</code> and
-              restart the server to enable Razorpay checkout.
+              <strong>Razorpay Dashboard → Account &amp; Settings → API Keys</strong>
+              ) into <code className="font-mono">.env</code> and restart the
+              server to enable Razorpay checkout.
             </span>
           </div>
         ) : null}

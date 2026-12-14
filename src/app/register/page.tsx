@@ -40,7 +40,6 @@ function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [oauthLoading, setOauthLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmationSent, setConfirmationSent] = useState(false);
 
@@ -98,37 +97,6 @@ function RegisterForm() {
     }
   };
 
-  const handleGoogleOAuth = async () => {
-    if (!supabaseConfigured) {
-      setErrorMsg(
-        "Supabase credentials are not configured in .env.local yet."
-      );
-      return;
-    }
-
-    setOauthLoading(true);
-    setErrorMsg(null);
-
-    try {
-      const supabase = createSupabaseBrowserClient();
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(
-            safeNextPath
-          )}`,
-        },
-      });
-      if (error) {
-        setErrorMsg(error.message);
-        setOauthLoading(false);
-      }
-    } catch {
-      setErrorMsg("Unable to start Google OAuth.");
-      setOauthLoading(false);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#0b0b0d] pt-28 pb-24 text-[#f6f4ef] sm:pt-36">
       <div className="mx-auto max-w-md px-4 sm:px-6">
@@ -179,39 +147,7 @@ function RegisterForm() {
               </Link>
             </div>
           ) : (
-            <>
-              <button
-                type="button"
-                disabled={oauthLoading}
-                onClick={handleGoogleOAuth}
-                className="flex w-full items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-xs font-semibold text-[#f6f4ef] transition hover:bg-white/10 disabled:opacity-50"
-              >
-                {oauthLoading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <svg
-                    className="h-4 w-4"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill="currentColor"
-                      d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z"
-                    />
-                  </svg>
-                )}
-                Sign up with Google
-              </button>
-
-              <div className="my-6 flex items-center gap-3">
-                <span className="h-px flex-1 bg-white/10" />
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#7b7885]">
-                  or with email
-                </span>
-                <span className="h-px flex-1 bg-white/10" />
-              </div>
-
-              <form onSubmit={handleRegister} className="space-y-4">
+            <form onSubmit={handleRegister} className="space-y-4">
                 <div>
                   <label
                     htmlFor="reg-username"
@@ -304,7 +240,6 @@ function RegisterForm() {
                   )}
                 </button>
               </form>
-            </>
           )}
 
           <p className="mt-6 text-center text-xs text-[#9c9aa6]">

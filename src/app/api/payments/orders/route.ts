@@ -47,7 +47,7 @@ export async function POST(request: Request) {
       throw new ApiError(
         503,
         "PAYMENT_PROVIDER_NOT_CONFIGURED",
-        `Payment provider "${provider.name}" is not configured. Add free Razorpay Test Mode keys (RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET) to .env.`
+        `Payment provider "${provider.name}" is not configured. Add Razorpay API keys (RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET) to your environment.`
       );
     }
 
